@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donna Pet · Libro de marca · Versión 2</title>
+<meta name="description" content="Segunda versión del libro de marca de Donna Pet: fotos grandes, letra limpia y burbujas de verdad. Borrador para aprobación.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17101C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" media="(max-width:799px), (max-aspect-ratio:1/1)" imagesrcset="img/v2/portada-celular-750.webp 750w, img/v2/portada-celular-1080.webp 1080w" imagesizes="130vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(min-width:800px) and (min-aspect-ratio:1/1)" imagesrcset="img/v2/portada-escritorio-1440.webp 1440w, img/v2/portada-escritorio-2200.webp 2200w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/versiones.css?v=20261230e">
+<link rel="stylesheet" href="css/libro-2.css?v=20261230h">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Barra para comparar las dos versiones (no forma parte de la página final) -->
+<nav class="barra-v" aria-label="Versiones del libro de marca">
+  <span class="barra-v__titulo">Libro de marca</span>
+  <span class="barra-v__grupo">
+    <a href="libro-de-marca.html" data-version>Versión 1</a>
+    <a href="index.html" data-version aria-current="page">Versión 2</a>
+  </span>
+</nav>
+
+<main>
+
+<!-- ===== INICIO Portada: la foto nace dentro de una burbuja que crece hasta reventar ===== -->
+<section class="portada" id="portada" aria-label="Portada">
+  <picture class="portada__foto">
+    <source media="(min-width:800px) and (min-aspect-ratio:1/1)" type="image/webp" srcset="img/v2/portada-escritorio-1440.webp 1440w, img/v2/portada-escritorio-2200.webp 2200w" sizes="100vw">
+    <img src="img/v2/portada-celular-750.webp" srcset="img/v2/portada-celular-750.webp 750w, img/v2/portada-celular-1080.webp 1080w" sizes="130vw"
+      width="1080" height="1746" alt="Una mujer con lentes de sol, sentada en un sofá blanco con su poodle color canela" fetchpriority="high">
+  </picture>
+  <img class="portada__pompa" src="img/burbuja-b-480.webp" alt="" width="480" height="480" aria-hidden="true">
+
+  <header class="cab">
+    <a class="cab__logo" href="#portada" aria-label="Donna Pet, inicio"><img src="marca/logo/donna-pet-compacto-blanco.svg" alt="Donna Pet" width="94" height="25"></a>
+    <nav class="cab__menu" aria-label="Secciones"><a href="#servicios">Grooming</a><a href="#cursos">Cursos</a><a href="#tienda">Tienda</a></nav>
+    <a class="boton boton--vidrio" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20quiero%20agendar%20una%20cita%20de%20grooming." target="_blank" rel="noopener">Agendá</a>
+  </header>
+
+  <h1 class="portada__titular"><span>Guapísimo,</span> <span>de la nariz a la cola.</span></h1>
+
+  <div class="portada__pie">
+    <p>Baño, corte y cuidado para perros y gatos, en Ciudad Quesada.</p>
+    <div class="portada__acciones">
+      <a class="boton" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20agendar%20el%20grooming%20de%20mi%20mascota." target="_blank" rel="noopener">Agendá por WhatsApp</a>
+      <a class="boton boton--vidrio" href="#servicios">Ver precios</a>
+    </div>
+  </div>
+
+  <!-- Las burbujas se revientan al tocarlas -->
+  <div class="pompas" aria-hidden="true">
+    <span class="pompa p1"><img src="img/burbuja-a-480.webp" alt="" width="480" height="480" draggable="false"></span>
+    <span class="pompa p2"><img src="img/burbuja-c-160.webp" alt="" width="160" height="160" draggable="false"></span>
+    <span class="pompa p3"><img src="img/burbuja-b-160.webp" alt="" width="160" height="160" draggable="false"></span>
+    <span class="pompa p4"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" draggable="false"></span>
+  </div>
+</section>
+<!-- ===== FIN Portada ===== -->
+
+<!-- ===== INICIO La marca: qué es Donna Pet, en tres puertas que llevan a su sección ===== -->
+<section class="bloque" id="idea">
+  <header class="bloque__cab" data-ver>
+    <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">La marca</p>
+    <h2>Salón, escuela y tienda.</h2>
+    <p>Donna Pet arregla perros y gatos en Ciudad Quesada, enseña el oficio y tiene productos para el cuidado en casa.</p>
+  </header>
+  <div class="puertas" data-ver>
+    <a class="puerta puerta--grooming" href="#servicios">
+      <img src="img/v2/puerta-grooming-640.webp" srcset="img/v2/puerta-grooming-640.webp 640w, img/v2/puerta-grooming-1200.webp 1200w" sizes="(min-width:800px) 600px, 92vw" width="1200" height="1432" alt="Un poodle canela le da un beso en la nariz a una persona, en un sofá blanco" loading="lazy" decoding="async">
+      <span class="puerta__texto"><b>Grooming</b><span>Baño, corte y cuidado</span></span>
+    </a>
+    <a class="puerta puerta--cursos" href="#cursos">
+      <img src="img/v2/puerta-cursos-640.webp" srcset="img/v2/puerta-cursos-640.webp 640w, img/v2/puerta-cursos-1100.webp 1100w" sizes="(min-width:800px) 480px, 80vw" width="1100" height="733" alt="Una mano sostiene unas tijeras y un peine" loading="lazy" decoding="async">
+      <span class="puerta__texto"><b>Cursos</b><span>Para aprender el oficio</span></span>
+    </a>
+    <a class="puerta puerta--tienda" href="#tienda">
+      <img src="img/v2/puerta-tienda-640.webp" srcset="img/v2/puerta-tienda-640.webp 640w, img/v2/puerta-tienda-1100.webp 1100w" sizes="(min-width:800px) 480px, 80vw" width="1100" height="780" alt="Cavalier marrón y blanco, contento, sobre fondo rosado" loading="lazy" decoding="async">
+      <span class="puerta__texto"><b>Tienda</b><span>Para cuidarlo en casa</span></span>
+    </a>
+  </div>
+</section>
+<!-- ===== FIN La marca ===== -->
+
+<!-- ===== INICIO Grooming: cada paquete es una sola tarjeta; la foto se funde con el pie ===== -->
+<section class="bloque" id="servicios">
+  <header class="bloque__cab" data-ver>
+    <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Grooming</p>
+    <h2>Dos formas de salir guapísimo.</h2>
+  </header>
+  <div class="dupla dupla--grooming">
+    <article class="servicio" data-ver>
+      <figure class="servicio__foto">
+        <img src="img/v2/maltes-640.webp" srcset="img/v2/maltes-640.webp 640w, img/v2/maltes-1000.webp 1000w" sizes="(min-width:800px) 530px, 92vw" width="1000" height="1133" alt="Maltés blanco recién arreglado, sentado en una silla celeste" loading="lazy" decoding="async">
+        <figcaption><h3>Básico</h3><p class="precio">₡12.000</p></figcaption>
+      </figure>
+      <div class="servicio__pie">
+      <p class="servicio__frase">Limpio, cómodo y con lazo nuevo.</p>
+      <p class="servicio__texto">Limpieza profunda y corte básico. Uñas cortadas y limadas, oídos depilados y limpios, loción y pañoleta&nbsp;o&nbsp;lazos.</p>
+      <p class="chica">Si viene con enredos, tiene un costo adicional.</p>
+      <a class="boton boton--ancho" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20quiero%20agendar%20el%20grooming%20B%C3%A1sico." target="_blank" rel="noopener">Agendá el Básico</a>
+      </div>
+    </article>
+    <article class="servicio servicio--premium" data-ver>
+      <figure class="servicio__foto">
+        <img src="img/v2/orejas-640.webp" srcset="img/v2/orejas-640.webp 640w, img/v2/orejas-1000.webp 1000w" sizes="(min-width:800px) 530px, 92vw" width="1000" height="1021" alt="Poodle canela con un pañuelo de seda, sacudiendo las orejas" loading="lazy" decoding="async">
+        <figcaption><h3>Premium</h3><p class="precio">₡15.000</p></figcaption>
+      </figure>
+      <div class="servicio__pie">
+      <p class="servicio__frase">El Básico, más su rato de spa.</p>
+      <p class="servicio__texto">Corte según su raza y tratamiento para el color, keratina o hidratación. Almohadillas hidratadas, dientes cepillados, perfumería fina y masaje relajante.</p>
+      <p class="chica">Para los dientes, traé su cepillo y su pasta.</p>
+      <a class="boton boton--ancho" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20quiero%20agendar%20el%20grooming%20Premium." target="_blank" rel="noopener">Agendá el Premium</a>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ===== FIN Grooming ===== -->
+
+<!-- ===== INICIO Cursos: lo que se aprende gira alrededor del título (se puede arrastrar).
+     Los datos de los cursos son de ejemplo; se cambian por los reales. ===== -->
+<section class="cursos" id="cursos">
+  <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Cursos</p>
+  <div class="ronda" data-ronda>
+    <div class="ronda__centro">
+      <h2>Aprendé<br>el oficio.</h2>
+    </div>
+    <ul class="ronda__lista" aria-label="Lo que se aprende en los cursos">
+      <li style="--i:0"><span>Baño y secado</span><img src="img/v2/abrigado-320.webp" srcset="img/v2/abrigado-320.webp 320w, img/v2/abrigado-640.webp 640w" sizes="(min-width:800px) 210px, 128px" width="320" height="346" alt="" loading="lazy" draggable="false"></li>
+      <li style="--i:1"><span>Corte por raza</span><img src="img/v2/poodle-gris-320.webp" srcset="img/v2/poodle-gris-320.webp 320w, img/v2/poodle-gris-640.webp 640w" sizes="(min-width:800px) 210px, 128px" width="320" height="320" alt="" loading="lazy" draggable="false"></li>
+      <li style="--i:2"><span>Uñas y oídos</span><img src="img/v2/orejas-640.webp" width="640" height="653" alt="" loading="lazy" draggable="false"></li>
+      <li style="--i:3"><span>Tijera curva</span><img src="img/v2/tijera-320.webp" srcset="img/v2/tijera-320.webp 320w, img/v2/tijera-640.webp 640w" sizes="(min-width:800px) 210px, 128px" width="320" height="424" alt="" loading="lazy" draggable="false"></li>
+      <li style="--i:4"><span>Manejo seguro</span><img src="img/v2/cachorro-320.webp" srcset="img/v2/cachorro-320.webp 320w, img/v2/cachorro-640.webp 640w" sizes="(min-width:800px) 210px, 128px" width="320" height="384" alt="" loading="lazy" draggable="false"></li>
+      <li style="--i:5"><span>Acabado final</span><img src="img/v2/retrato-320.webp" width="320" height="355" alt="" loading="lazy" draggable="false"></li>
+    </ul>
+  </div>
+
+  <div class="dupla dupla--cursos">
+    <article class="curso" data-ver>
+      <img class="curso__foto" src="img/v2/curso-basico-640.webp" srcset="img/v2/curso-basico-640.webp 640w, img/v2/curso-basico-1100.webp 1100w" sizes="(min-width:800px) 530px, 92vw" width="1100" height="1268" alt="Boyero de Berna con anteojos redondos y la lengua afuera" loading="lazy" decoding="async">
+      <h3>Grooming<br>básico</h3>
+      <div class="curso__ficha">
+        <div class="curso__datos">
+          <ul class="curso__temas"><li>Baño y secado</li><li>Uñas y oídos</li><li>Manejo seguro</li></ul>
+          <p class="curso__dura"><b>8</b> semanas</p>
+        </div>
+        <div class="semanas" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div>
+        <p class="curso__cuando"><span>Inicia en febrero 2027</span><span>Presencial</span></p>
+        <div class="curso__cierre">
+          <p class="precio">₡180.000</p>
+          <a class="boton" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20Grooming%20b%C3%A1sico." target="_blank" rel="noopener">Pedí información</a>
+        </div>
+      </div>
+    </article>
+    <article class="curso curso--estilo" data-ver>
+      <img class="curso__foto" src="img/v2/curso-estilo-640.webp" srcset="img/v2/curso-estilo-640.webp 640w, img/v2/curso-estilo-1100.webp 1100w" sizes="(min-width:800px) 530px, 92vw" width="1100" height="1066" alt="Shih tzu peinado, con la lengua afuera, sobre fondo oscuro" loading="lazy" decoding="async">
+      <h3>Tijera<br>y estilo</h3>
+      <div class="curso__ficha">
+        <div class="curso__datos">
+          <ul class="curso__temas"><li>Corte por raza</li><li>Tijera curva</li><li>Acabado final</li></ul>
+          <p class="curso__dura"><b>10</b> semanas</p>
+        </div>
+        <div class="semanas" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i></div>
+        <p class="curso__cuando"><span>Inicia en abril 2027</span><span>Presencial</span></p>
+        <div class="curso__cierre">
+          <p class="precio">₡250.000</p>
+          <a class="boton" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20Tijera%20y%20estilo." target="_blank" rel="noopener">Pedí información</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- ===== FIN Cursos ===== -->
+
+<!-- ===== INICIO Tienda ===== -->
+<section class="bloque" id="tienda">
+  <header class="bloque__cab" data-ver>
+    <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Tienda</p>
+    <h2>Que el baño le dure.</h2>
+  </header>
+  <div class="dupla dupla--tienda">
+    <article class="producto producto--claro" data-ver>
+      <div class="producto__texto">
+        <p class="chica">Hyponic · 300 ml</p>
+        <h3>Shampoo para Poodle</h3>
+        <p class="precio">₡14.900</p>
+        <a class="boton" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20quiero%20el%20Shampoo%20para%20Poodle%20de%20Hyponic." target="_blank" rel="noopener">Lo quiero</a>
+      </div>
+      <img src="img/producto-shampoo-poodle-560.webp" alt="Dos botellas de shampoo Hyponic para Poodle sobre una mesa" width="553" height="385" loading="lazy" decoding="async">
+    </article>
+    <article class="producto producto--durazno" data-ver>
+      <div class="producto__texto">
+        <p class="chica">Hyponic · 190 ml</p>
+        <h3>Shampoo en seco</h3>
+        <p class="precio">₡10.900</p>
+        <a class="boton" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20quiero%20el%20Shampoo%20en%20seco%20de%20Hyponic." target="_blank" rel="noopener">Lo quiero</a>
+      </div>
+      <img src="img/producto-shampoo-seco-520.webp" alt="Shampoo en seco Hyponic sobre fondo durazno" width="515" height="366" loading="lazy" decoding="async">
+    </article>
+  </div>
+</section>
+<!-- ===== FIN Tienda ===== -->
+
+<!-- ===== INICIO Logo, color y letra ===== -->
+<section class="logo" id="logo">
+  <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Logo</p>
+  <img class="logo__img" src="marca/logo/donna-pet-grooming.svg" alt="Donna Pet Grooming" width="669" height="278" loading="lazy" data-ver>
+  <p class="logo__nota" data-ver>El logo no cambia. Lo que cambia es el aire que lo rodea.</p>
+  <span class="pompa pompa--logo" aria-hidden="true"><img src="img/burbuja-c-480.webp" alt="" width="480" height="480" loading="lazy" draggable="false"></span>
+</section>
+
+<section class="bloque" id="color">
+  <header class="bloque__cab" data-ver>
+    <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Colores</p>
+    <h2>Mucho blanco.<br>Un violeta que decide.</h2>
+    <p>Tocá un color para copiar su código.</p>
+  </header>
+  <div class="colores" data-ver>
+    <button type="button" style="--c:#FFFFFF;--t:#17101C;--p:52" data-copiar="#FFFFFF"><b>Blanco</b><span>El fondo de casi todo</span><code>#FFFFFF</code></button>
+    <button type="button" style="--c:#17101C;--t:#FFFFFF;--p:26" data-copiar="#17101C"><b>Casi negro</b><span>Textos y cursos</span><code>#17101C</code></button>
+    <button type="button" style="--c:#B100E4;--t:#FFFFFF;--p:15" data-copiar="#B100E4"><b>Violeta Donna</b><span>Solo lo que se toca</span><code>#B100E4</code></button>
+    <button type="button" style="--c:#00CFC4;--t:#17101C;--p:7" data-copiar="#00CFC4"><b>Turquesa</b><span>El detalle</span><code>#00CFC4</code></button>
+  </div>
+  <p class="aviso" role="status" data-aviso></p>
+</section>
+
+<section class="letra" id="letras">
+  <div class="letra__dentro">
+    <header class="letra__cab" data-ver>
+      <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Tipografía</p>
+      <h2>Una letra que sabe ladrar.</h2>
+      <p>Instrument Sans: delgada para conversar, gruesa para llamar. Tocá al perro.</p>
+    </header>
+    <button class="ladrido" type="button" data-ladrido aria-label="Hacer ladrar al perro">
+      <span class="ladrido__voz" aria-hidden="true"><span>guau</span><span>guau</span><span>Guau</span></span>
+      <img src="img/v2/ladrido-560.webp" srcset="img/v2/ladrido-560.webp 560w, img/v2/ladrido-1100.webp 1100w" sizes="(min-width:800px) 540px, 84vw" alt="" width="1100" height="1066" loading="lazy" decoding="async" draggable="false">
+    </button>
+  </div>
+  <div class="usos">
+    <div><p class="usos__que">Titulares, gruesa y apretada</p><p class="usos__titular">¿Ya le toca su baño?</p></div>
+    <div><p class="usos__que">Textos, delgada y con aire</p><p class="usos__texto">Baño, corte y cuidado para perros y gatos, en Ciudad Quesada. Con calma y según su raza.</p></div>
+    <div><p class="usos__que">Precios y botones, firme</p><p class="usos__precio"><span class="precio">₡12.000</span> <span class="boton" aria-hidden="true">Agendá</span></p></div>
+  </div>
+</section>
+<!-- ===== FIN Logo, color y letra ===== -->
+
+<!-- ===== INICIO Elementos: un perro en la tina, con las tres piezas de la marca en uso ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="huella" viewBox="-1 53 84 82"><path d="M10.5 60C21.5 58 38 70 50 81C59 89.5 59 98.5 50 106.5C38 117.5 21.5 128.5 10.5 126.5C0.5 124.5 0.5 62 10.5 60Z M54.1 58.29C56.12 62.09 54.05 67.15 49.46 69.59C44.88 72.02 39.52 70.92 37.5 67.11C35.48 63.31 37.55 58.25 42.14 55.81C46.72 53.38 52.08 54.48 54.1 58.29Z M79.71 78.02C80.35 82.56 76.79 86.81 71.76 87.52C66.72 88.23 62.13 85.12 61.49 80.58C60.85 76.04 64.41 71.79 69.44 71.08C74.48 70.37 79.07 73.48 79.71 78.02Z M81.01 107.74C80.37 112.28 75.6 115.36 70.34 114.62C65.09 113.88 61.36 109.6 61.99 105.06C62.63 100.52 67.4 97.44 72.66 98.18C77.91 98.92 81.64 103.2 81.01 107.74Z M59.28 130.71C57.05 134.9 51.44 136.28 46.76 133.79C42.08 131.3 40.09 125.89 42.32 121.69C44.55 117.5 50.16 116.12 54.84 118.61C59.52 121.1 61.51 126.51 59.28 130.71Z"/></symbol></svg>
+<section class="tina" id="elementos">
+  <header class="tina__cab" data-ver>
+    <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Elementos</p>
+    <h2>Burbuja, espuma y huella.</h2>
+    <p>Con estas tres piezas se arma todo lo demás.</p>
+  </header>
+  <div class="tina__escena">
+    <img class="tina__perro" src="img/v2/tina-800.webp" srcset="img/v2/tina-800.webp 800w, img/v2/tina-1500.webp 1500w" sizes="(min-width:800px) 820px, 122vw" width="1500" height="1500" alt="Perro blanco de orejas paradas, asomado entre la espuma" loading="lazy" decoding="async">
+    <div class="tina__espuma" aria-hidden="true">
+      <img class="t1" src="img/espuma-1160.webp" alt="" width="1160" height="440" loading="lazy">
+      <img class="t2" src="img/espuma-1160.webp" alt="" width="1160" height="440" loading="lazy">
+      <img class="t3" src="img/espuma-1160.webp" alt="" width="1160" height="440" loading="lazy">
+    </div>
+    <div aria-hidden="true">
+      <span class="pompa pt1"><img src="img/burbuja-b-480.webp" alt="" width="480" height="480" loading="lazy" draggable="false"></span>
+      <span class="pompa pt2"><img src="img/burbuja-a-480.webp" alt="" width="480" height="480" loading="lazy" draggable="false"></span>
+      <span class="pompa pt3"><img src="img/burbuja-c-160.webp" alt="" width="160" height="160" loading="lazy" draggable="false"></span>
+      <span class="pompa pt4"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy" draggable="false"></span>
+    </div>
+  </div>
+  <div class="tina__pie">
+    <p class="pasos" data-ver aria-hidden="true"><svg viewBox="0 0 84 82"><use href="#huella"/></svg><svg viewBox="0 0 84 82"><use href="#huella"/></svg><svg viewBox="0 0 84 82"><use href="#huella"/></svg><svg viewBox="0 0 84 82"><use href="#huella"/></svg><svg viewBox="0 0 84 82"><use href="#huella"/></svg><svg viewBox="0 0 84 82"><use href="#huella"/></svg><svg viewBox="0 0 84 82"><use href="#huella"/></svg></p>
+    <dl class="piezas" data-ver>
+      <div class="pieza pieza--burbuja"><dt>La burbuja</dt><dd>Flota cerca de las fotos y acompaña el nombre de cada sección. Si la tocás, se revienta.</dd></div>
+      <div class="pieza pieza--espuma"><dt>La espuma</dt><dd>Tapa los bordes y cierra la página, como en la tina.</dd></div>
+      <div class="pieza pieza--huella"><dt>La huella</dt><dd>Sale del logo y siempre va caminando hacia adelante.</dd></div>
+    </dl>
+  </div>
+</section>
+<!-- ===== FIN Elementos ===== -->
+
+<!-- ===== INICIO Fotografía: una cámara; cada disparo enseña una regla ===== -->
+<section class="bloque" id="fotografia">
+  <header class="bloque__cab" data-ver>
+    <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Fotografía</p>
+    <h2>Primero, los ojos.</h2>
+    <p>Cuatro reglas para que todas las fotos se vean de la misma casa. Tocá el botón de la cámara.</p>
+  </header>
+  <div class="visor" data-visor data-ver>
+    <div class="visor__marco" aria-live="polite">
+      <figure class="activa" data-regla="cerca">
+        <img src="img/v2/visor-cerca-900.webp" srcset="img/v2/visor-cerca-900.webp 900w, img/v2/visor-cerca-1700.webp 1700w" sizes="(min-width:800px) 1100px, 130vw" width="1700" height="1504" alt="Cara de un poodle canela, de cerca" loading="lazy" decoding="async">
+        <span class="visor__foco" aria-hidden="true"></span>
+        <figcaption><b>Cerca y a su altura</b><span>Agachate hasta sus ojos y llená la foto con su cara.</span></figcaption>
+      </figure>
+      <figure data-regla="ventana">
+        <img src="img/v2/visor-ventana-900.webp" srcset="img/v2/visor-ventana-900.webp 900w, img/v2/visor-ventana-1700.webp 1700w" sizes="(min-width:800px) 1100px, 130vw" width="1700" height="1417" alt="Gato de ojos celestes junto a una ventana con cortina blanca" loading="lazy" decoding="async">
+        <span class="visor__foco" aria-hidden="true"></span>
+        <figcaption><b>Con luz de ventana</b><span>Apagá el flash. La luz del día no lo asusta y muestra el color del pelo.</span></figcaption>
+      </figure>
+      <figure data-regla="fondo">
+        <img src="img/v2/visor-fondo-900.webp" srcset="img/v2/visor-fondo-900.webp 900w, img/v2/visor-fondo-1700.webp 1700w" sizes="(min-width:800px) 1100px, 130vw" width="1700" height="1102" alt="Poodle canela con un lazo rojo sobre fondo azul" loading="lazy" decoding="async">
+        <span class="visor__foco" aria-hidden="true"></span>
+        <figcaption><b>Un fondo tranquilo</b><span>Una pared lisa y nada más. Que lo único que llame la atención sea él.</span></figcaption>
+      </figure>
+      <figure data-regla="abrazo">
+        <img src="img/v2/visor-abrazo-900.webp" srcset="img/v2/visor-abrazo-900.webp 900w, img/v2/visor-abrazo-1440.webp 1440w" sizes="(min-width:800px) 1100px, 130vw" width="1440" height="1008" alt="Una mujer sonríe y abraza a su pomerania" loading="lazy" decoding="async">
+        <span class="visor__foco" aria-hidden="true"></span>
+        <figcaption><b>Con su persona</b><span>El reencuentro es la mejor foto del día. Pedí permiso y disparala.</span></figcaption>
+      </figure>
+    </div>
+    <div class="visor__mando">
+      <ul>
+        <li><button type="button" data-foto aria-label="Ver: Cerca y a su altura" aria-current="true"><img src="img/v2/visor-cerca-900.webp" alt="" width="1700" height="1504" loading="lazy" decoding="async"></button></li>
+        <li><button type="button" data-foto aria-label="Ver: Con luz de ventana"><img src="img/v2/visor-ventana-900.webp" alt="" width="1700" height="1417" loading="lazy" decoding="async"></button></li>
+        <li><button type="button" data-foto aria-label="Ver: Un fondo tranquilo"><img src="img/v2/visor-fondo-900.webp" alt="" width="1700" height="1102" loading="lazy" decoding="async"></button></li>
+        <li><button type="button" data-foto aria-label="Ver: Con su persona"><img src="img/v2/visor-abrazo-900.webp" alt="" width="1440" height="1008" loading="lazy" decoding="async"></button></li>
+      </ul>
+      <button class="visor__disparo" type="button" data-disparo aria-label="Disparar y ver la siguiente regla"></button>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Fotografía ===== -->
+
+<!-- ===== INICIO Voz: la misma conversación, bien y mal escrita. Es un ejemplo, no una clienta real. ===== -->
+<section class="voz" id="voz" data-voz>
+  <div class="voz__dentro">
+    <header class="voz__cab" data-ver>
+      <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Voz</p>
+      <h2>De vos, con calma y sin gritar.</h2>
+      <p>Así contesta Donna Pet un mensaje. Es una conversación de ejemplo; cambiala para ver lo que nunca diríamos.</p>
+      <div class="voz__cambio" role="group" aria-label="Cómo está escrita la conversación">
+        <button type="button" aria-pressed="true" data-tono="si">Así sí</button>
+        <button type="button" aria-pressed="false" data-tono="no">Así no</button>
+      </div>
+    </header>
+    <ol class="chat" data-ver>
+      <li class="chat__cliente"><p>Hola. Mi pug le tiene miedo al agua.</p></li>
+      <li class="chat__casa"><p class="si">¡Pobrecito! Vamos con calma. ¿Cómo se llama?</p><p class="no">¡¡¡PROMO!!! 🐶🐶 Contáctenos para más información.</p></li>
+      <li class="chat__cliente"><p>Frijol.</p></li>
+      <li class="chat__casa"><p class="si">¿Te sirve el jueves para traer a Frijol?</p><p class="no">Cupos limitados. ¡¡Reserve YA!!</p></li>
+      <li class="chat__casa"><p class="si chat__foto"><img src="img/v2/abrigado-640.webp" alt="Un pug envuelto en una cobija, recién bañado" width="640" height="692" loading="lazy" decoding="async"><span>Frijol ya salió. ¡Guapísimo!</span></p><p class="no">Servicio integral de higiene canina finalizado.</p></li>
+    </ol>
+  </div>
+</section>
+<!-- ===== FIN Voz ===== -->
+
+<!-- ===== INICIO Aplicaciones: la marca puesta en cosas, sobre una mesa vista desde arriba ===== -->
+<section class="mesa" id="aplicaciones">
+  <header class="mesa__cab" data-ver>
+    <p class="rotulo"><img src="img/burbuja-a-160.webp" alt="" width="160" height="160" loading="lazy">Aplicaciones</p>
+    <h2>Del celular a la pañoleta.</h2>
+    <p>Así se ve la marca en las cosas de todos los días. Son propuestas, todavía sin producir.</p>
+  </header>
+  <div class="mesa__cosas" data-ver>
+    <div class="cosa bolsa" role="img" aria-label="Bolsa de papel blanca con el logo de Donna Pet">
+      <svg viewBox="0 0 300 62" aria-hidden="true"><path d="M92 62V48q0-38 58-38t58 38v14" fill="none" stroke="#B100E4" stroke-width="7" stroke-linecap="round"/></svg>
+      <div class="bolsa__papel"><img src="marca/logo/donna-pet-grooming.svg" alt="" width="669" height="278" loading="lazy"></div>
+    </div>
+    <div class="cosa panoleta" role="img" aria-label="Pañoleta turquesa con huellas y el logo a una tinta">
+      <svg viewBox="0 0 400 268" aria-hidden="true">
+        <defs>
+          <pattern id="p-huellas" width="66" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><use href="#huella" x="6" y="6" width="20" height="20" fill="#fff" opacity=".6"/><use href="#huella" x="39" y="36" width="20" height="20" fill="#fff" opacity=".6"/></pattern>
+          <linearGradient id="p-tela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FDCD2"/><stop offset=".5" stop-color="#00CFC4"/><stop offset="1" stop-color="#00B5AC"/></linearGradient>
+        </defs>
+        <path d="M8 22Q200 2 392 22 386 34 374 45L222 252Q200 276 178 252L26 45Q14 34 8 22Z" fill="url(#p-tela)"/>
+        <path d="M8 22Q200 2 392 22 386 34 374 45L222 252Q200 276 178 252L26 45Q14 34 8 22Z" fill="url(#p-huellas)"/>
+        <path d="M112 44h176l-54 98q-34 20-68 0z" fill="#06D0C5"/>
+        <path d="M8 22Q200 2 392 22 386 34 374 45 200 26 26 45 14 34 8 22Z" fill="#00A79E"/>
+        <path d="M44 58 188 246Q200 258 212 246L356 58" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 5" opacity=".8"/>
+      </svg>
+      <img src="marca/logo/donna-pet-grooming-ciruela.svg" alt="" width="669" height="278" loading="lazy">
+    </div>
+    <div class="cosa tel tel--web" role="img" aria-label="La portada de la página en un teléfono">
+      <div class="tel__pantalla">
+        <img class="tel__foto" src="img/v2/portada-celular-750.webp" alt="" width="750" height="1212" loading="lazy" decoding="async">
+        <span class="tel__cab"><img src="marca/logo/donna-pet-compacto-blanco.svg" alt="" width="94" height="25" loading="lazy"></span>
+        <b class="tel__titular">Guapísimo,<small>de la nariz a la cola.</small></b>
+        <span class="tel__boton">Agendá por WhatsApp</span>
+      </div>
+    </div>
+    <div class="cosa tel tel--historia" role="img" aria-label="Una historia de Instagram que dice: ¿Ya le toca su baño?">
+      <div class="tel__pantalla">
+        <img class="tel__foto" src="img/v2/historia-640.webp" alt="" width="640" height="1112" loading="lazy" decoding="async">
+        <span class="tel__barras"><i></i><i></i><i></i></span>
+        <span class="tel__cuenta"><i><svg viewBox="0 0 84 82"><use href="#huella"/></svg></i>donnaapeet</span>
+        <b class="tel__titular">¿Ya le toca<br>su baño?</b>
+        <span class="tel__boton">Agendá</span>
+      </div>
+    </div>
+    <div class="cosa tarjeta tarjeta--frente" role="img" aria-label="Tarjeta de cita, frente: la huella turquesa sobre casi negro"><svg viewBox="0 0 84 82"><use href="#huella"/></svg></div>
+    <div class="cosa tarjeta tarjeta--cita" role="img" aria-label="Tarjeta de cita, reverso: próximo baño, con espacio para el día y la hora">
+      <b>Próximo baño</b>
+      <span>Día<i></i></span><span>Hora<i></i></span>
+      <small>WhatsApp 8317-7431</small>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Aplicaciones ===== -->
+
+</main>
+
+<!-- ===== INICIO Pie ===== -->
+<footer class="pie">
+  <h2>¿Ya le toca<br>su baño?</h2>
+  <a class="boton" href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20vengo%20del%20pie%20de%20la%20p%C3%A1gina%20y%20quiero%20una%20cita." target="_blank" rel="noopener">Agendá por WhatsApp</a>
+  <ul class="pie__datos">
+    <li>Ciudad Quesada, San Martín</li>
+    <li><a href="https://wa.me/50683177431?text=Hola%20Donna%20Pet%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">WhatsApp 8317-7431</a></li>
+    <li><a href="https://www.instagram.com/donnaapeet/" target="_blank" rel="noopener">@donnaapeet</a></li>
+    <li><span class="marcador">[HORARIO DE ATENCIÓN]</span></li>
+  </ul>
+  <div class="pie__espuma">
+    <div class="pie__nube" aria-hidden="true">
+      <img class="e1" src="img/espuma-1160.webp" alt="" width="1160" height="440" loading="lazy">
+      <img class="e2" src="img/espuma-1160.webp" alt="" width="1160" height="440" loading="lazy">
+      <img class="e3" src="img/espuma-1160.webp" alt="" width="1160" height="440" loading="lazy">
+      <img class="e4" src="img/espuma-1160.webp" alt="" width="1160" height="440" loading="lazy">
+      <span class="pompa pf1"><img src="img/burbuja-b-480.webp" alt="" width="480" height="480" loading="lazy" draggable="false"><b>guapísimo</b></span>
+      <span class="pompa pf2"><img src="img/burbuja-a-480.webp" alt="" width="480" height="480" loading="lazy" draggable="false"><b>con calma</b></span>
+      <span class="pompa pf3"><img src="img/burbuja-c-160.webp" alt="" width="160" height="160" loading="lazy" draggable="false"></span>
+    </div>
+    <div class="pie__texto">
+      <nav class="pie__menu" aria-label="Secciones, al pie"><a href="#servicios">Grooming</a><a href="#cursos">Cursos</a><a href="#tienda">Tienda</a></nav>
+      <p>Hecho con calma y mucha espuma.</p>
+      <p class="pie__firma">© 2026 Donna Pet, Ciudad Quesada</p>
+    </div>
+  </div>
+</footer>
+<!-- ===== FIN Pie ===== -->
+
+<script src="js/versiones.js?v=20261230e" defer></script>
+<script src="js/libro-2.js?v=20261230e" defer></script>
+</body>
+</html>

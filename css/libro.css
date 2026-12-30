@@ -1,0 +1,726 @@
+/* =========================================================================
+   Donna Pet · Libro de marca
+   - portada "Recién salida del baño": Donna sale de la espuma frente a una
+     cúpula blanda, con su plaquita, sobre fondo blanco
+   - una sola letra para los títulos: Barlow Condensed 800, la del logo
+   ========================================================================= */
+
+/* ---------- Letras ---------- */
+/* B · La letra del logo (DONNA PET); 600 y 700 para etiquetas y precios, 800 para títulos */
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+/* Texto: Montserrat (la letra de "Grooming" en el logo); el juego extendido trae el colón (₡) */
+@font-face{font-family:"Montserrat";src:url(../fonts/montserrat-var.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";src:url(../fonts/montserrat-var-ext.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113}
+
+/* ---------- Tokens ---------- */
+:root{
+  --violeta:#B100E4; --violeta-press:#9600C2; --lavanda:#EFE4F6; --lavanda-borde:#E2CDF1; --violeta-claro:#D8A6F5;
+  --turquesa:#00CFC4; --turquesa-hover:#5CE6DE; --turquesa-texto:#007A73; --ciruela:#2A0E36; --niebla:#FAF6FB; --blanco:#FFFFFF;
+  --gris:#6B5776; --gris-oscuro-claro:#CDB9D9; --linea:#E4D7EC;
+  --cta:var(--violeta); --cta-ink:var(--blanco);
+  --marcador:#FFE45C;   /* solo para datos pendientes */
+  /* El tapiz de huellas, brillos y burbujitas (portada y publicaciones), en blanco y en violeta */
+  --patron-blanco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='32' cy='40' rx='9' ry='7.5'/%3E%3Ccircle cx='21' cy='29' r='3.6'/%3E%3Ccircle cx='28' cy='24' r='3.6'/%3E%3Ccircle cx='37' cy='24' r='3.6'/%3E%3Ccircle cx='44' cy='29' r='3.6'/%3E%3Cpath d='M104 92c1.2 7.6 3.4 9.8 11 11-7.6 1.2-9.8 3.4-11 11-1.2-7.6-3.4-9.8-11-11 7.6-1.2 9.8-3.4 11-11z'/%3E%3Ccircle cx='54' cy='112' r='2.4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Ccircle cx='108' cy='30' r='7'/%3E%3Ccircle cx='28' cy='104' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+  --patron-violeta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23B100E4'%3E%3Cellipse cx='32' cy='40' rx='9' ry='7.5'/%3E%3Ccircle cx='21' cy='29' r='3.6'/%3E%3Ccircle cx='28' cy='24' r='3.6'/%3E%3Ccircle cx='37' cy='24' r='3.6'/%3E%3Ccircle cx='44' cy='29' r='3.6'/%3E%3Cpath d='M104 92c1.2 7.6 3.4 9.8 11 11-7.6 1.2-9.8 3.4-11 11-1.2-7.6-3.4-9.8-11-11 7.6-1.2 9.8-3.4 11-11z'/%3E%3Ccircle cx='54' cy='112' r='2.4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23B100E4' stroke-width='2'%3E%3Ccircle cx='108' cy='30' r='7'/%3E%3Ccircle cx='28' cy='104' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Títulos: la letra del logo, gruesa y en mayúsculas */
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --display-peso:800; --display-caja:uppercase; --display-espacio:.004em;
+  --f-ceja:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;   /* etiquetas, precios */
+  --f-titulo:var(--f-ceja);
+  --f-texto:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --r-pildora:999px; --r-lg:28px; --r-md:18px; --r-sm:10px;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.76,0,.24,1); --ease-pop:cubic-bezier(.34,1.4,.64,1);
+  --dur:1.05s; --dist:22px; --t-hover:.45s;
+  --gutter:clamp(20px,5vw,56px); --maxw:1200px; --section-y:clamp(76px,12vw,150px);
+
+  /* Instrumental: trazo fino, puntas redondas */
+  --trazo:var(--ciruela); --trazo-w:1.6;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--niebla);color:var(--ciruela);font-family:var(--f-texto);font-size:1rem;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3,h4{margin:0;font-family:var(--f-display);font-weight:var(--display-peso);text-transform:var(--display-caja);letter-spacing:var(--display-espacio);line-height:1}
+:focus-visible{outline:3px solid var(--turquesa-texto);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Lenis 1.3.11 */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* ---------- Piezas comunes ---------- */
+.ceja{display:inline-flex;align-items:center;gap:.7em;font-family:var(--f-ceja);font-weight:700;font-size:.84rem;line-height:1.2;letter-spacing:.28em;text-transform:uppercase;color:var(--turquesa-texto)}
+.ceja svg{width:1.15em;height:1.15em;flex:none}
+.h2{font-size:clamp(2.5rem,9.6vw,4.6rem);line-height:.95}
+.h2 em{color:var(--violeta)}
+/* La letra no tiene cursiva: el acento es el color */
+.h2 em,.mesa em,.post__titulo em{font-style:normal}
+.lead{font-size:clamp(1.02rem,2.6vw,1.15rem);color:var(--gris);max-width:36em}
+.nota{font-size:.82rem;color:var(--gris);line-height:1.5}
+.marcador{background:var(--marcador);color:var(--ciruela);padding:.05em .35em;border-radius:4px;font-weight:600;font-family:var(--f-texto);
+  font-size:.85em;letter-spacing:0;text-transform:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* Botón: píldora (la O del logo) con la huella que pisa */
+.boton{--bg:var(--cta);display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:52px;padding:.9em 1.6em .9em 1.25em;
+  border-radius:var(--r-pildora);background:var(--bg);color:var(--cta-ink);font:600 1rem/1 var(--f-texto);text-decoration:none;
+  transition:background-color var(--t-hover) var(--ease),transform .25s var(--ease);-webkit-tap-highlight-color:transparent}
+.boton:hover{--bg:var(--violeta-press)}
+.boton:active{transform:scale(.97)}
+.boton__huella{width:1.5em;height:1.5em;flex:none;color:var(--turquesa)}
+.boton--claro{--bg:var(--blanco);color:var(--ciruela)}
+.boton--claro:hover{--bg:var(--lavanda)}
+.boton--claro .boton__huella{color:var(--violeta)}
+/* Sobre violeta: turquesa con letra ciruela (contraste 9 a 1) */
+.boton--turquesa{--bg:var(--turquesa);color:var(--ciruela);box-shadow:0 14px 30px -14px rgba(42,14,54,.55)}
+.boton--turquesa:hover{--bg:var(--turquesa-hover)}
+.boton--turquesa .boton__huella{color:var(--violeta)}
+.enlace{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:600;color:var(--ciruela);text-decoration:none;border-bottom:1.5px solid var(--linea);transition:border-color var(--t-hover) var(--ease)}
+.enlace:hover{border-color:var(--violeta)}
+
+/* Burbuja: pompa de jabón calculada (marca/fuente/hacer-burbujas.py) */
+.burbuja{position:absolute;width:var(--t,64px);aspect-ratio:1;pointer-events:none;z-index:2}
+.burbuja img{display:block;width:100%;height:100%;max-width:none}
+
+/* La ficha: el marco de las fotos. Borde blanco con esquinas suaves, como una foto impresa del salón,
+   y su nombre abajo con el ojal turquesa de la plaquita de Donna. La proporción se cambia con --prop. */
+.ficha{margin:0;padding:7px 7px 0;border-radius:var(--r-md);background:var(--blanco);
+  box-shadow:0 20px 34px -24px rgba(42,14,54,.5),0 1px 3px rgba(42,14,54,.07)}
+.ficha--sola{padding-bottom:7px}
+.ficha__foto{position:relative;min-height:0;aspect-ratio:var(--prop,3/3.7);border-radius:12px;overflow:hidden;background:var(--lavanda)}
+.ficha__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ficha__pie{display:flex;align-items:center;gap:.6em;padding:11px 6px 13px;font-family:var(--f-ceja);font-weight:700;font-size:.8rem;
+  line-height:1.1;letter-spacing:.14em;text-transform:uppercase;color:var(--ciruela)}
+.ficha__pie i{width:.66em;height:.66em;border-radius:50%;border:2px solid var(--turquesa);flex:none}
+
+/* El corte: un círculo que muerde la esquina de la tarjeta; el sello vive en él, con aire alrededor.
+   El sello mide (radio del corte − 9 px) × 2 y comparte el centro, así se asoma por la esquina. */
+.corte{--cx:calc(100% - 34px);--cy:34px;--r:55px;
+  -webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + .5px));
+  mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + .5px))}
+.sello{position:relative;border-radius:50%;background:var(--ciruela);color:var(--blanco);display:grid;place-items:center}
+.sello__huella{width:38%;height:38%;color:var(--turquesa)}
+/* Sello con texto en círculo: "PREMIUM · DONNA PET ·" da la vuelta despacio */
+/* Gira el texto dentro de su caja (no la caja), así nunca se asoma por el borde de la página */
+.sello__anillo{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.sello__anillo text{font-family:var(--f-ceja);font-weight:700;font-size:15px;fill:currentColor;
+  transform-box:view-box;transform-origin:50% 50%;animation:selloGira 40s linear infinite}
+@keyframes selloGira{to{rotate:360deg}}
+.sello--texto{background:var(--violeta);box-shadow:0 14px 26px -14px rgba(42,14,54,.6)}
+.sello--texto .sello__huella{color:var(--blanco);width:36%;height:36%}
+
+/* Otros colores del sello */
+.sello--ciruela{background:var(--ciruela)}
+.sello--ciruela .sello__huella{color:var(--turquesa)}
+.sello--turquesa{background:var(--turquesa);color:var(--ciruela)}
+.sello--turquesa .sello__huella{color:var(--ciruela)}
+
+/* La línea vertical: como PET, se lee de abajo hacia arriba */
+.vertical{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-ceja);font-weight:600;font-size:.78rem;
+  letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
+
+/* Instrumental: cada dibujo usa el trazo ciruela y su acento en turquesa */
+.herr__icono,.simbolo{fill:none;stroke:var(--trazo);stroke-width:var(--trazo-w);stroke-linecap:round;stroke-linejoin:round;color:var(--turquesa);overflow:visible}
+
+/* =========================================================================
+   INICIO Portada: "Recién salida del baño"
+   Los colores de la portada están en variables --p-*.
+   ========================================================================= */
+.tapa{
+  --p-fondo:var(--blanco);
+  --p-patron:var(--patron-violeta);
+  --p-patron-op:.085;
+  --p-velo:rgba(216,166,245,.35);
+  --p-tinta:var(--ciruela);
+  --p-chica:var(--ciruela);
+  --p-grande:var(--violeta);
+  --p-lugar:var(--turquesa-texto);
+  --p-punto:var(--violeta-claro);
+  --p-sub:var(--gris);
+  --p-linea:var(--linea);
+  --p-cta:var(--violeta); --p-cta-hover:var(--violeta-press); --p-cta-ink:var(--blanco); --p-cta-huella:var(--turquesa);
+  --p-cta-sombra:rgba(150,0,194,.75);
+  --p-nav-cta:var(--violeta); --p-nav-cta-hover:var(--violeta-press); --p-nav-cta-ink:var(--blanco); --p-nav-cta-huella:var(--turquesa);
+  --p-raya:var(--linea); --p-raya-hover:var(--violeta);
+  --p-cup1:#C21CF2; --p-cup2:#B100E4; --p-cup3:#9E00CC;
+  --p-halo:var(--lavanda); --p-cup-sombra:rgba(150,0,194,.25); --p-barrido:.32;
+  --p-foco:var(--turquesa-texto);
+
+  position:relative;isolation:isolate;overflow-x:clip;background:var(--p-fondo);color:var(--p-tinta);margin-bottom:18px}
+
+/* El tapiz de huellas, brillos y burbujitas: más tenue detrás del texto, más presente hacia los bordes */
+.tapa::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--p-patron-op);
+  background-image:var(--p-patron);background-size:140px 140px;
+  -webkit-mask-image:radial-gradient(120% 90% at 28% 50%,rgba(0,0,0,.3) 0,#000 72%);mask-image:radial-gradient(120% 90% at 28% 50%,rgba(0,0,0,.3) 0,#000 72%)}
+/* El borde de abajo: ondas de toalla que cuelgan sobre la página (del color del fondo) */
+.tapa::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:17px;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,var(--p-fondo) 16.5px,transparent 17px) 50% 0/34px 17px repeat-x}
+.tapa::after{filter:drop-shadow(0 3px 2px rgba(42,14,54,.07))}
+.tapa :focus-visible{outline-color:var(--p-foco)}
+
+/* Un velo suave detrás de la escena */
+.portada::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:0 -20% 10% 35%;background:radial-gradient(closest-side,var(--p-velo),transparent 100%)}
+.tapa__burbuja{z-index:0}
+.tb1{--t:clamp(120px,26vw,220px);left:-5%;top:62%}
+.tb2{--t:clamp(50px,8vw,86px);left:41%;top:11%}
+.tb3{--t:clamp(36px,5vw,58px);left:7%;top:16%}
+@media (max-width:959px){.tb1{top:auto;bottom:3%;left:auto;right:-9%}.tb2,.tb3{display:none}}   /* en el celular taparían el texto */
+
+/* --- Menú --- */
+.nav{position:relative;z-index:10}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding-block:12px}
+.nav__logo{display:block;flex:none}
+.nav__logo img{height:18px;width:auto}
+.nav__links{display:none}
+.boton--chico{min-height:44px;padding:.7em 1.15em .7em .9em;font-size:.92rem}
+.nav__cta{--bg:var(--p-nav-cta);color:var(--p-nav-cta-ink)}
+.nav__cta:hover{--bg:var(--p-nav-cta-hover)}
+.nav__cta .boton__huella{width:1.35em;height:1.35em;color:var(--p-nav-cta-huella)}
+@media (min-width:860px){
+  .nav__inner{min-height:88px}
+  .nav__logo img{height:20px}
+  .nav__links{display:flex;gap:clamp(24px,3vw,44px);font-weight:500;font-size:.98rem}
+  .nav__links a{position:relative;text-decoration:none;padding-block:10px}
+  .nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--turquesa);
+    transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .nav__links a:hover::after{transform:scaleX(1)}
+}
+
+/* --- La portada --- */
+.portada{position:relative;z-index:1;isolation:isolate}
+.portada p{margin:0}
+.portada__grid{display:grid;gap:clamp(18px,4vw,40px);align-items:center;padding-bottom:clamp(20px,3vw,36px)}
+.portada__texto{container-type:inline-size;min-width:0}
+
+/* La escena: todo se mide con su propio ancho, así escala entera */
+.portada__visual{display:flex;justify-content:center;min-width:0}
+.escena{position:relative;margin:0;container-type:inline-size;width:min(100%,76vw,40svh);aspect-ratio:1/1.12}
+/* La cúpula, Donna y la espuma comparten la misma cuadrícula (cada SVG ocupa toda la escena) */
+.cupula,.escena__donna{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cupula{z-index:1;filter:drop-shadow(0 28px 34px var(--p-cup-sombra))}
+.cupula__s1{stop-color:var(--p-cup1)} .cupula__s2{stop-color:var(--p-cup2)} .cupula__s3{stop-color:var(--p-cup3)}
+.cupula__barrido-luz{stop-opacity:var(--p-barrido)}
+.cupula__halo{fill:var(--p-halo)}
+.cupula__brillo{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;opacity:.7}
+.cupula__brillo-punto{fill:#fff;opacity:.7}
+.escena__donna{z-index:2}
+/* La espuma del baño (marca/fuente/hacer-espuma.py), delante de Donna: en esa cuadrícula va de x -12 a 112 y de y 62 a 109 */
+.espuma{position:absolute;z-index:3;left:-5.36%;top:64.9%;width:110.7%;max-width:none;height:auto;transform-origin:50% 90%;
+  filter:drop-shadow(0 10px 14px rgba(42,14,54,.14))}
+
+.escena .burbuja{position:absolute}
+.escena .b1{--t:23cqw;right:-6cqw;top:8cqw;z-index:0}
+.escena .b2{--t:9cqw;left:-4cqw;top:34cqw;z-index:0}
+.escena .b3{--t:11cqw;left:1cqw;top:55cqw;z-index:4}
+.escena .b4{--t:6cqw;left:15cqw;top:47cqw;z-index:4}
+.brillo{position:absolute;aspect-ratio:1;width:var(--t);color:var(--turquesa);fill:var(--turquesa);pointer-events:none}
+.br1{--t:7cqw;left:13cqw;top:4cqw;z-index:3}
+.br2{--t:4.6cqw;right:16cqw;top:1cqw;z-index:3}
+
+/* La plaquita: blanca, inclinada, como la etiqueta de un regalo */
+.plaquita{position:absolute;z-index:5;right:-3cqw;bottom:13cqw;display:grid;gap:.15em;
+  padding:.85em 1.15em .9em 2.3em;border-radius:14px;background:var(--blanco);color:var(--ciruela);
+  box-shadow:0 22px 40px -22px rgba(42,14,54,.5),0 2px 6px rgba(42,14,54,.07);
+  transform:rotate(-4deg);transform-origin:12% 50%;font-size:clamp(.7rem,3.5cqw,.95rem);line-height:1.25;max-width:58cqw}
+.plaquita strong{font-family:var(--f-display);font-weight:800;font-size:1.45em;letter-spacing:.02em;text-transform:uppercase;color:var(--violeta);line-height:1}
+.plaquita span:last-child{color:var(--gris);font-weight:500;white-space:nowrap}
+/* En el celular baja hasta la base, para no tapar a Donna */
+@media (max-width:959px){.plaquita{bottom:1cqw;right:-4cqw;max-width:none;font-size:clamp(.66rem,3.3cqw,.85rem)}}
+.plaquita__ojal{position:absolute;left:.9em;top:50%;width:.72em;height:.72em;margin-top:-.36em;border-radius:50%;border:2px solid var(--turquesa)}
+
+/* El texto */
+.lugar{display:flex;align-items:center;gap:.6em;font-weight:600;font-size:clamp(.78rem,2.6vw,.9rem);letter-spacing:.02em;color:var(--p-lugar);margin-bottom:clamp(10px,2cqw,22px)!important}
+.lugar svg{width:1.35em;height:1.35em;flex:none;color:var(--turquesa)}
+.lugar__punto{color:var(--p-punto)}
+.lugar__ciudad{white-space:nowrap}
+
+.titular{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.004em;line-height:.88;color:var(--p-chica)}
+.titular__linea{display:block;width:max-content;max-width:100%}
+.titular__linea--chica{font-size:clamp(1.9rem,11.2cqw,5rem);padding-top:.12em}
+/* aire arriba para la tilde de la Í, que si no toca la línea de arriba */
+.titular__linea--grande{position:relative;font-size:clamp(3.6rem,20.6cqw,9.4rem);padding-top:.13em;padding-right:.3em}
+.titular em{font-style:normal;color:var(--p-grande)}
+/* El brillo turquesa sobre "guapísimo!" va fuera de la palabra, para no estorbar */
+.titular__brillo{position:absolute;right:0;top:.12em;width:.26em;height:.26em;color:var(--turquesa);fill:var(--turquesa)}
+
+.portada__sub{margin-top:clamp(14px,3.4cqw,28px)!important;max-width:31em;font-size:clamp(.98rem,2.9cqw,1.12rem);line-height:1.6;color:var(--p-sub)}
+.portada__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:clamp(18px,4.4cqw,36px)}
+.portada__acciones .boton{--bg:var(--p-cta);color:var(--p-cta-ink);min-height:54px;padding:.95em 1.7em .95em 1.3em;
+  box-shadow:0 16px 30px -16px var(--p-cta-sombra)}
+.portada__acciones .boton:hover{--bg:var(--p-cta-hover)}
+.portada__acciones .boton__huella{width:1.45em;height:1.45em;color:var(--p-cta-huella)}
+.portada__acciones .enlace{color:inherit;border:0;
+  background:linear-gradient(var(--p-raya-hover),var(--p-raya-hover)) 0 calc(100% - 10px)/0 1.5px no-repeat,linear-gradient(var(--p-raya),var(--p-raya)) 0 calc(100% - 10px)/100% 1.5px no-repeat;
+  transition:background-size .5s var(--ease)}
+.portada__acciones .enlace:hover{background-size:100% 1.5px,100% 1.5px}
+
+/* El pie de la portada: los datos reales del flyer */
+.pie-portada{list-style:none;margin:0;padding:16px 0 26px;border-top:1px solid var(--p-linea);display:flex;flex-wrap:wrap;gap:6px 28px;
+  font-size:.82rem;font-weight:500;color:var(--p-sub)}
+.pie-portada li{display:flex;align-items:center;gap:28px}
+.pie-portada li+li::before{content:"";width:5px;height:5px;margin-left:-16.5px;margin-right:-16.5px;border-radius:50%;background:var(--turquesa)}
+.pie-portada a{text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.pie-portada a:hover{color:var(--p-grande)}
+
+/* Escritorio: el texto a la izquierda, la escena a la derecha */
+@media (min-width:960px){
+  .portada{min-height:calc(100svh - 88px - var(--barra,0px));display:flex;flex-direction:column;justify-content:center;padding-bottom:28px}
+  .portada__grid{grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,80px);padding-bottom:clamp(28px,4vh,56px)}
+  .portada__visual{grid-column:2;grid-row:1}
+  .portada__texto{grid-column:1;grid-row:1}
+  .escena{width:min(100%,520px,62svh)}
+  .lugar{font-size:.92rem}
+  .tapa::after{height:22px;background:radial-gradient(circle at 50% 0,var(--p-fondo) 21.5px,transparent 22px) 50% 0/44px 22px repeat-x}
+}
+
+/* Controles de la muestra (no forman parte de la página final) */
+.muestra-controles{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-block:26px 18px}
+.muestra-controles button{font:600 .9rem/1 var(--f-texto);min-height:44px;padding:0 1.2em;border-radius:var(--r-pildora);border:1.5px solid var(--ciruela);
+  background:transparent;color:var(--ciruela);cursor:pointer;transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
+.muestra-controles button:hover{background:var(--ciruela);color:var(--blanco)}
+.muestra-controles .nota{margin:0}
+/* ===== FIN Portada ===== */
+
+/* =========================================================================
+   Capítulos del libro
+   ========================================================================= */
+.capitulo{padding-block:var(--section-y);position:relative}
+.capitulo__cab{display:grid;gap:18px;margin-bottom:clamp(36px,6vw,64px);max-width:880px}
+.capitulo__num{display:flex;align-items:center;gap:12px}
+.capitulo--oscuro{background:var(--ciruela);color:var(--blanco)}
+.capitulo--oscuro .ceja{color:var(--turquesa)}
+.capitulo--oscuro .lead,.capitulo--oscuro .nota{color:var(--gris-oscuro-claro)}
+.capitulo--oscuro .h2 em{color:var(--violeta-claro)}
+.capitulo--lavanda{background:var(--lavanda)}
+.capitulo--blanco{background:var(--blanco)}
+.capitulo--violeta{background:var(--violeta);color:var(--blanco)}
+.capitulo--violeta .ceja{color:var(--blanco)}
+.capitulo--violeta .lead{color:#F6E9FD}
+.capitulo--violeta .h2 em{color:var(--ciruela)}
+.bloque{margin-bottom:clamp(40px,6vw,64px)}
+.bloque__titulo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--linea)}
+.bloque__titulo h3{font-size:1.5rem}
+
+/* ===== INICIO 01 La idea ===== */
+.rasgos{display:grid;gap:14px;margin-bottom:clamp(40px,6vw,64px)}
+.rasgo{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;padding:22px 0;border-top:1px solid var(--linea)}
+.rasgo__n{font-family:var(--f-ceja);font-weight:700;font-size:.95rem;letter-spacing:.2em;color:var(--turquesa-texto)}
+.rasgo h3{font-size:clamp(1.9rem,6.2vw,2.6rem)}
+.rasgo p{grid-column:2;margin:6px 0 0;color:var(--gris);max-width:34em}
+
+.simbolos{display:grid;gap:14px;margin-bottom:clamp(40px,6vw,64px)}
+.simbolos__panel{border-radius:var(--r-lg);padding:26px 22px 24px}
+.simbolos__panel--oficio{background:var(--blanco)}
+.simbolos__panel--burbuja{background:var(--lavanda)}
+.simbolos__panel h3{font-size:1.7rem;margin-bottom:6px}
+.simbolos__panel > p{color:var(--gris);font-size:.93rem;margin:0}
+.simbolos__lista{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 6px;
+  text-align:center;font-size:.74rem;font-weight:600;line-height:1.25}
+.simbolos__lista li{display:grid;justify-items:center;align-content:start;gap:8px}
+.simbolo{width:46px;height:46px}
+img.simbolo--burbuja{object-fit:contain}
+.simbolo--huella{fill:var(--turquesa);stroke:none}
+.simbolos__regla{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--lavanda-borde);font-size:.84rem;color:var(--gris)}
+
+.somos{display:grid;gap:16px}
+.somos__col{border-radius:var(--r-lg);padding:26px 24px}
+.somos__col--si{background:var(--blanco)}
+.somos__col--no{background:transparent;border:1.5px dashed var(--linea)}
+.somos__col h3{font-size:1.5rem;margin-bottom:14px}
+.somos__col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.somos__col li{display:flex;gap:12px;align-items:flex-start}
+.somos__col li svg{width:20px;height:20px;flex:none;margin-top:3px}
+.somos__col--no li{color:var(--gris)}
+/* ===== FIN 01 ===== */
+
+/* ===== INICIO 02 El logo ===== */
+.logo-grande{background:var(--niebla);border-radius:var(--r-lg);padding:clamp(36px,8vw,90px) clamp(24px,7vw,96px);margin-bottom:16px}
+.logo-grande img{width:100%;max-width:640px;margin-inline:auto}
+.versiones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:clamp(40px,6vw,64px)}
+.version{margin:0;border-radius:var(--r-md);padding:26px 18px;display:grid;place-items:center;min-height:132px}
+.version img{width:100%;max-width:260px}
+.version figcaption{font-size:.78rem;margin-top:14px;color:inherit;opacity:.85;text-align:center;line-height:1.35}
+.version--niebla{background:var(--niebla);color:var(--gris)}
+.version--ciruela{background:var(--ciruela);color:var(--gris-oscuro-claro)}
+.version--violeta{background:var(--violeta);color:#F6E9FD}
+.version--lavanda{background:var(--lavanda);color:var(--gris)}
+.familia{display:grid;gap:12px}
+.familia figure{margin:0;background:var(--niebla);border-radius:var(--r-md);padding:26px 22px}
+.familia img{width:100%;max-width:300px}
+.familia figcaption{margin-top:14px;font-size:.86rem;color:var(--gris)}
+.familia figcaption strong{color:var(--ciruela)}
+.compactos{display:grid;gap:12px}
+.compactos figure{margin:0;background:var(--niebla);border-radius:var(--r-md);padding:24px 18px;display:grid;align-content:center;justify-items:center;gap:14px}
+.compactos > figure:first-child img{max-height:72px;width:auto}
+.compactos figcaption{font-size:.8rem;color:var(--gris);text-align:center;line-height:1.4}
+/* La huella en uso: foto de perfil y pestaña del navegador */
+.en-uso{background:var(--lavanda)!important;gap:16px!important}
+.en-uso__perfil{display:flex;align-items:center;gap:12px}
+.en-uso__avatar{width:58px;height:58px;border-radius:50%;background:var(--violeta);color:var(--blanco);display:grid;place-items:center;flex:none;
+  box-shadow:0 0 0 3px var(--lavanda),0 0 0 5px var(--turquesa)}
+.en-uso__avatar svg{width:52%;height:52%}
+.en-uso__nombre{display:grid;line-height:1.3}
+.en-uso__nombre strong{font-size:.95rem}
+.en-uso__nombre small{font-size:.78rem;color:var(--gris)}
+.en-uso__pestana{display:flex;align-items:center;gap:8px;width:100%;max-width:230px;padding:9px 12px;border-radius:10px 10px 0 0;background:var(--blanco);
+  font-size:.78rem;font-weight:500;box-shadow:0 10px 20px -16px rgba(42,14,54,.5)}
+.en-uso__pestana img{width:16px;height:16px;flex:none}
+.en-uso__pestana span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-uso__pestana b{font-weight:400;color:var(--gris)}
+/* La misma huella en seis colores */
+.huellas__titulo{margin:30px 0 12px;font-family:var(--f-ceja);font-weight:600;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.huellas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.huellas li{display:grid;align-content:start;font-size:.76rem;line-height:1.35;color:var(--gris)}
+.huellas strong{margin-top:10px;font-size:.84rem;color:var(--ciruela)}
+.huellas__muestra{aspect-ratio:1;border-radius:var(--r-md);background:var(--fondo);color:var(--tinta);display:grid;place-items:center;
+  box-shadow:inset 0 0 0 1px rgba(42,14,54,.07)}
+.huellas__muestra svg{width:46%;height:46%;overflow:visible}
+.respeto{display:grid;gap:22px;align-items:center}
+.respeto__dibujo{position:relative;background:var(--niebla);border-radius:var(--r-md);padding:40px 26px}
+.respeto__area{position:relative;outline:1.5px dashed var(--turquesa-texto);outline-offset:clamp(14px,4vw,24px);max-width:360px;margin-inline:auto}
+.respeto__area img{width:100%}
+.respeto ul{margin:0;padding-left:1.1em;color:var(--gris);display:grid;gap:8px}
+.errores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.error{margin:0;border-radius:var(--r-md);background:var(--niebla);overflow:hidden}
+.error__lienzo{position:relative;height:110px;display:grid;place-items:center;padding:16px;overflow:hidden}
+.error__lienzo img{max-width:82%}
+.error__lienzo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(45deg,transparent calc(50% - 1px),rgba(42,14,54,.55) 50%,transparent calc(50% + 1px)),
+  linear-gradient(-45deg,transparent calc(50% - 1px),rgba(42,14,54,.55) 50%,transparent calc(50% + 1px))}
+.error figcaption{font-size:.8rem;padding:10px 14px 14px;color:var(--gris);line-height:1.35}
+.error--estirado img{transform:scaleX(1.35)}
+.error--colores img{filter:hue-rotate(140deg) saturate(1.4)}
+.error--efectos img{filter:drop-shadow(4px 5px 0 #ffb300) drop-shadow(0 0 8px rgba(0,0,0,.4))}
+.error--foto .error__lienzo{background:url(../img/poodle-negro-480.webp) center 35%/cover}
+/* ===== FIN 02 ===== */
+
+/* ===== INICIO 03 Color ===== */
+.paleta{display:grid;gap:12px;margin-bottom:28px}
+.color{display:grid;grid-template-columns:96px 1fr;border-radius:var(--r-md);overflow:hidden;background:var(--blanco);border:1px solid var(--linea)}
+.color__muestra{min-height:118px;background:var(--c)}
+.color__info{padding:16px 18px}
+.color__info h3{font-size:1.35rem;margin-bottom:2px}
+.color__hex{font-family:var(--f-ceja);font-weight:600;letter-spacing:.14em;font-size:.85rem;color:var(--gris);margin-bottom:6px}
+.color__info p{font-size:.9rem;margin:0;color:var(--gris);line-height:1.5}
+.apoyo{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.apoyo span{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:var(--r-pildora);background:var(--blanco);border:1px solid var(--linea);font-size:.82rem;color:var(--gris)}
+.apoyo i{width:26px;height:26px;border-radius:50%;background:var(--c);flex:none}
+.proporcion{display:flex;height:64px;border-radius:var(--r-pildora);overflow:hidden;border:1px solid var(--linea)}
+.proporcion span{flex:var(--p);background:var(--c)}
+.proporcion-leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:.82rem;color:var(--gris)}
+/* ===== FIN 03 ===== */
+
+/* ===== INICIO 04 Letras ===== */
+.familias{display:grid;gap:14px;margin-bottom:clamp(40px,6vw,60px)}
+.especimen{border-radius:var(--r-lg);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:28px 24px}
+.especimen .especimen__aa{font-size:clamp(5rem,22vw,8rem);line-height:.85;margin-bottom:14px;color:var(--violeta-claro)}
+.especimen__aa--titulo{font-family:var(--f-display);font-weight:var(--display-peso);letter-spacing:var(--display-espacio)}
+.especimen--texto .especimen__aa{font-family:var(--f-texto);font-weight:600;text-transform:none;letter-spacing:-.03em;color:var(--turquesa)}
+.especimen h3{font-size:1.7rem;margin-bottom:6px}
+.especimen p{color:var(--gris-oscuro-claro);font-size:.92rem;margin-bottom:14px}
+.especimen .especimen__abc{font-family:var(--f-ceja);font-weight:600;font-size:1.25rem;letter-spacing:.06em;line-height:1.45;color:var(--blanco);word-break:break-word}
+.especimen__abc--titulo{font-family:var(--f-display);font-weight:var(--display-peso);letter-spacing:.02em}
+.especimen--texto .especimen__abc{font-family:var(--f-texto);font-size:1rem;letter-spacing:0}
+.jerarquia{border-radius:var(--r-lg);background:var(--niebla);color:var(--ciruela);padding:clamp(26px,6vw,56px)}
+.jerarquia .h2{margin:14px 0 18px}
+.jerarquia p{color:var(--gris);max-width:34em}
+.jerarquia .precio{color:var(--ciruela)}
+.capitulo--oscuro .jerarquia .h2 em{color:var(--violeta)}
+.capitulo--oscuro .jerarquia .ceja{color:var(--turquesa-texto)}
+.precio{display:flex;align-items:baseline;gap:.15em;font-family:var(--f-ceja);font-weight:700;font-size:clamp(2.6rem,9vw,3.6rem);line-height:1;color:var(--ciruela)}
+.precio small{font-family:var(--f-texto);font-weight:500;font-size:.38em;color:var(--gris);margin-left:.5em;letter-spacing:0}
+/* ===== FIN 04 ===== */
+
+/* ===== INICIO 05 Elementos ===== */
+.elementos{display:grid;gap:14px}
+.elemento{display:grid;gap:18px;align-content:start;background:var(--blanco);border-radius:var(--r-lg);padding:24px}
+.elemento__dibujo{position:relative;height:200px;border-radius:var(--r-md);background:var(--niebla);display:grid;place-items:center;overflow:hidden}
+.elemento h3{font-size:1.6rem;margin-bottom:6px}
+.elemento p{color:var(--gris);font-size:.93rem;margin:0}
+.elemento .de{display:block;margin-top:10px;font-size:.8rem;font-weight:600;color:var(--turquesa-texto)}
+.demo-burbujas .burbuja{position:absolute}
+.demo-huella svg{width:112px;height:112px;color:var(--turquesa)}
+.demo-ficha{width:132px;rotate:-3deg;margin-top:6px}
+.demo-ficha .ficha__foto{--prop:1}
+.demo-ficha .ficha__pie{font-size:.66rem;padding:9px 4px 10px}
+.demo-sellos{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding-top:14px}
+.demo-sellos .sello{width:clamp(72px,22vw,92px);aspect-ratio:1;flex:none}
+.demo-sellos .sello:nth-child(2){translate:0 -14px;z-index:1}
+.demo-vertical{display:flex;align-items:center;gap:18px;color:var(--ciruela)}
+.demo-vertical .vertical{font-size:.74rem;letter-spacing:.24em;white-space:nowrap}
+.demo-vertical span.linea{width:1.5px;height:120px;background:var(--violeta);opacity:.5}
+/* ===== FIN 05 ===== */
+
+/* ===== INICIO 06 Fotografía ===== */
+/* Cada foto en su ficha, apenas inclinada como fotos recién puestas sobre la mesa.
+   Inclinación y escalonado van con "rotate" y "translate" (no "transform") para que la animación de entrada no los borre. */
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;align-items:end;padding-top:40px;margin-bottom:clamp(40px,6vw,64px)}
+.galeria .ficha:nth-child(1){rotate:-1.6deg}
+.galeria .ficha:nth-child(2){rotate:1.2deg;translate:0 -34px}
+.galeria .ficha:nth-child(3){rotate:1.4deg}
+.galeria .ficha:nth-child(4){rotate:-1.2deg}
+.galeria .ficha__pie{font-size:.7rem;letter-spacing:.1em}
+@media (min-width:640px){.galeria .ficha__pie{font-size:.8rem;letter-spacing:.14em}}
+.reglas{display:grid;gap:12px;margin-bottom:clamp(40px,6vw,64px)}
+.regla{--fondo:var(--blanco);--tinta:var(--ciruela);--apoyo:var(--gris);--huella:var(--turquesa);
+  background:var(--fondo);color:var(--tinta);border-radius:var(--r-md);padding:22px 22px 24px;display:grid;grid-template-columns:28px 1fr;gap:4px 14px}
+.regla svg{width:26px;height:26px;color:var(--huella)}
+.regla h3{font-size:1.3rem}
+.regla p{grid-column:2;margin:0;font-size:.92rem;color:var(--apoyo)}
+/* Una de cada color, para que la página tenga contraste (todas pasan AA) */
+.regla--violeta{--fondo:var(--violeta);--tinta:var(--blanco);--apoyo:var(--blanco);--huella:var(--turquesa)}
+.regla--turquesa{--fondo:var(--turquesa);--tinta:var(--ciruela);--apoyo:var(--ciruela);--huella:var(--ciruela)}
+.regla--lavanda{--fondo:var(--lavanda);--tinta:var(--ciruela);--apoyo:var(--gris);--huella:var(--violeta)}
+.regla--ciruela{--fondo:var(--ciruela);--tinta:var(--blanco);--apoyo:var(--gris-oscuro-claro);--huella:var(--turquesa)}
+/* ===== FIN 06 ===== */
+
+/* ===== INICIO 07 Voz ===== */
+.frases{display:grid;gap:12px}
+.frase{border-radius:var(--r-lg);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:24px}
+.frase__si{font-family:var(--f-display);font-weight:var(--display-peso);font-size:clamp(1.7rem,6vw,2.3rem);line-height:1;text-transform:var(--display-caja);letter-spacing:var(--display-espacio);margin-bottom:14px}
+.frase__no{display:flex;gap:10px;font-size:.9rem;color:#F6E9FD;margin:0}
+.frase__no b{font-weight:600;white-space:nowrap}
+.palabras{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.palabras span{padding:10px 18px;border-radius:var(--r-pildora);background:var(--blanco);color:var(--ciruela);font-weight:600;font-size:.9rem}
+.palabras span:nth-child(4){background:var(--turquesa)}   /* "guapísimo", la palabra de la casa */
+/* ===== FIN 07 ===== */
+
+/* ===== INICIO 08 Aplicaciones ===== */
+.apps{display:grid;gap:clamp(52px,8vw,88px) 28px}
+.app-etiqueta{font-family:var(--f-ceja);font-weight:600;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin:0 0 10px}
+/* Las tres puertas: cada una abre con su logo de la familia */
+.puerta__cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--linea)}
+.puerta__logo{height:clamp(62px,11vw,88px);width:auto}
+.puerta__cab--chica .puerta__logo{height:clamp(56px,9vw,66px)}
+.puerta__lema{margin:0;max-width:25em;color:var(--gris);font-size:.95rem;line-height:1.5}
+.puerta__lema strong{display:block;margin-bottom:4px;font-family:var(--f-ceja);font-weight:700;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--turquesa-texto)}
+.servicios{display:grid;gap:14px}
+.servicio{position:relative;border-radius:var(--r-lg);padding:28px 24px 24px;background:var(--blanco);border:1px solid var(--linea)}
+.servicio--premium{background:var(--ciruela);color:var(--blanco);border-color:var(--ciruela)}
+.servicio-caja{position:relative}
+.servicio-caja > .servicio,.servicio-caja > .curso{height:100%}
+.servicio__sello{position:absolute;right:-12px;top:-12px;width:92px;height:92px}   /* centro en el del corte (34 px de la esquina) */
+.servicio h3{font-size:2.3rem;margin-bottom:12px}
+.servicio .precio{margin-bottom:6px}
+.servicio--premium .precio{color:var(--blanco)}
+.servicio--premium .precio small,.servicio--premium .nota{color:var(--gris-oscuro-claro)}
+.servicio ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:9px;font-size:.93rem}
+.servicio li{display:flex;gap:10px;align-items:flex-start}
+.servicio li svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--turquesa)}
+.servicio .boton{width:100%}
+.servicio--premium .boton--claro{--bg:var(--turquesa)}   /* sobre ciruela, el turquesa del botón principal */
+.servicio--premium .boton--claro:hover{--bg:var(--turquesa-hover)}
+/* Cursos: dos tarjetas con el mismo peso que las de grooming, compactas: foto chica en su ficha junto al título */
+.cursos{display:grid;gap:14px}
+.curso{position:relative;display:flex;flex-direction:column;border-radius:var(--r-lg);padding:24px;background:var(--lavanda)}
+.curso__cab{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-bottom:18px}
+.curso__foto{rotate:-2deg}
+.curso__foto .ficha__foto{--prop:4/5;border-radius:9px}
+.curso__foto.ficha--sola{padding:5px;border-radius:13px}
+.curso__titulo{min-width:0}
+.curso-caja .curso__titulo{padding-right:58px}   /* deja aire al sello de la esquina */
+.curso__num{margin:0 0 10px}
+.curso h3{font-size:clamp(1.7rem,5.6vw,2.1rem);margin-bottom:8px}
+.curso .precio{margin:0;font-size:clamp(2rem,7vw,2.6rem)}
+.curso__datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:12px 0;border-block:1px solid var(--lavanda-borde)}
+.curso__datos dt{font-family:var(--f-ceja);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:var(--gris)}
+.curso__datos dd{margin:4px 0 0;font-size:.82rem}
+.curso__sub{margin:0 0 10px;font-family:var(--f-ceja);font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
+.curso__temas{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+.curso__temas li{display:flex;gap:8px;align-items:center}
+.curso li svg{width:16px;height:16px;flex:none;color:var(--turquesa)}
+.curso .boton{width:100%;margin-top:auto}
+.curso--violeta{background:var(--violeta);color:var(--blanco)}
+.curso--violeta .ceja,.curso--violeta .curso__datos dt{color:#F6E9FD}
+.curso--violeta .curso__datos{border-color:rgba(255,255,255,.28)}
+.curso--violeta .precio{color:var(--blanco)}
+.curso__sello{background:var(--ciruela)}   /* sobre la tarjeta violeta, el sello en ciruela */
+.curso__sello .sello__huella{color:var(--turquesa)}
+.productos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.producto{background:var(--blanco);border-radius:var(--r-md);overflow:hidden;border:1px solid var(--linea);display:flex;flex-direction:column}
+.producto img{aspect-ratio:1;object-fit:cover;width:100%}
+.producto__cuerpo{padding:14px 14px 16px;display:grid;gap:6px;flex:1;align-content:start}
+.producto__marca{font-family:var(--f-ceja);font-weight:600;font-size:.72rem;letter-spacing:.26em;color:var(--gris);text-transform:uppercase}
+.producto h4{font-size:1.25rem;line-height:1}
+.producto .precio{font-size:1.6rem}
+.producto .boton{min-height:44px;font-size:.85rem;padding:.7em 1em;margin-top:6px}
+/* Publicaciones de Instagram (1080 x 1080): todo se mide con el ancho del post (cqw), así escala como una imagen.
+   Una base y dos fondos: violeta (grooming) y el blanco de la portada (cursos). Cada color que cambia vive en --ig-*. */
+.posts{display:grid;gap:clamp(52px,8vw,88px) 28px}
+.post{
+  --ig-fondo:var(--violeta); --ig-patron:var(--patron-blanco); --ig-patron-op:.1; --ig-velo:rgba(255,255,255,.2);
+  --ig-tinta:var(--blanco); --ig-em:var(--blanco); --ig-raya:var(--turquesa); --ig-ceja:var(--lavanda);
+  --ig-franja:var(--blanco); --ig-franja-tinta:var(--ciruela); --ig-franja-apoyo:var(--gris); --ig-franja-huella:var(--violeta);
+  container-type:inline-size;position:relative;isolation:isolate;aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;
+  display:grid;grid-template-rows:1fr auto;background:var(--ig-fondo);color:var(--ig-tinta)}
+.post--blanco{
+  --ig-fondo:var(--blanco); --ig-patron:var(--patron-violeta); --ig-patron-op:.085; --ig-velo:rgba(216,166,245,.45);
+  --ig-tinta:var(--ciruela); --ig-em:var(--violeta); --ig-raya:transparent; --ig-ceja:var(--turquesa-texto);
+  --ig-franja:var(--violeta); --ig-franja-tinta:var(--blanco); --ig-franja-apoyo:var(--lavanda); --ig-franja-huella:var(--turquesa);
+  box-shadow:0 0 0 1px var(--linea),0 24px 44px -30px rgba(42,14,54,.4)}
+/* El tapiz de la portada, más tenue detrás del texto; y un velo de luz detrás de la foto */
+.post::before,.post::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.post::before{opacity:var(--ig-patron-op);background-image:var(--ig-patron);background-size:13cqw 13cqw;
+  -webkit-mask-image:radial-gradient(90% 80% at 30% 42%,rgba(0,0,0,.25) 0,#000 75%);mask-image:radial-gradient(90% 80% at 30% 42%,rgba(0,0,0,.25) 0,#000 75%)}
+.post::after{background:radial-gradient(38cqw 38cqw at 74% 44%,var(--ig-velo),transparent 100%)}
+.post__cuerpo{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6cqw;padding:7cqw 7cqw 5cqw;min-height:0}
+.post__texto{display:grid;align-content:center;gap:3.2cqw;position:relative;z-index:2}
+.post__texto img{width:38cqw}
+.post__ceja{display:flex;align-items:center;gap:.7em;font-family:var(--f-ceja);font-weight:700;font-size:2.3cqw;letter-spacing:.28em;text-transform:uppercase;color:var(--ig-ceja)}
+.post__ceja::before{content:"";width:3.4cqw;height:1.5px;background:currentColor;opacity:.7}
+.post__titulo{position:relative;margin:0;font-family:var(--f-display);font-weight:var(--display-peso);text-transform:var(--display-caja);letter-spacing:var(--display-espacio);line-height:1;font-size:9.2cqw;padding-top:.1em}
+.post__titulo em{display:block;font-style:normal;color:var(--ig-em);text-decoration:underline;text-decoration-color:var(--ig-raya);text-decoration-thickness:.11em;text-underline-offset:.12em}
+.post p{margin:0}
+.post__sub{font-size:2.55cqw;line-height:1.45;max-width:30em;opacity:.92}
+/* La foto en su ficha, apenas inclinada, con su nombre; el sello se asoma por la esquina */
+.post__visual{position:relative;height:100%;display:flex;align-items:center}
+.post__ficha{width:100%;rotate:2.5deg;padding:1.2cqw 1.2cqw 0;border-radius:2.8cqw;box-shadow:0 4cqw 6cqw -4cqw rgba(42,14,54,.55),0 1px 3px rgba(42,14,54,.08)}
+.post__ficha .ficha__foto{--prop:4/4.9;border-radius:1.8cqw}
+.post__ficha .ficha__pie{font-size:2.2cqw;padding:2cqw 1cqw 2.3cqw;gap:.7em}
+.post__sello{position:absolute;right:-4.5cqw;bottom:5.5cqw;width:16cqw;aspect-ratio:1;z-index:3}
+.post__sello .sello__anillo text{font-size:15px}
+.post--violeta .post__sello{background:var(--ciruela)}
+.post--violeta .post__sello .sello__huella{color:var(--turquesa)}
+.post__brillo{position:absolute;aspect-ratio:1;color:var(--turquesa);pointer-events:none;z-index:3}
+.post__brillo--1{width:4.4cqw;right:-2.2cqw;top:4cqw}
+.post__brillo--2{width:2.6cqw;right:3.4cqw;top:-.4cqw}
+.post .burbuja{z-index:1}
+.post .pb-1{--t:15cqw;right:3cqw;top:3cqw}
+.post .pb-2{--t:5cqw;left:49cqw;top:12cqw}
+.post .pb-3{--t:4.2cqw;left:4cqw;top:5cqw}
+/* La franja de abajo: cuelga de las ondas de toalla, como el borde de la portada */
+.post__franja{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:3.2cqw 7cqw 3.6cqw;
+  background:var(--ig-franja);color:var(--ig-franja-tinta);font-size:2.45cqw;line-height:1.3}
+.post__franja::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:2.4cqw;
+  background:radial-gradient(circle at 50% 100%,var(--ig-franja) 2.35cqw,transparent 2.4cqw) 50% 100%/4.8cqw 2.4cqw repeat-x}
+.post__accion{display:flex;align-items:center;gap:.8em;font-weight:600}
+.post__accion svg{width:1.6em;height:1.6em;flex:none;color:var(--ig-franja-huella)}
+.post__accion b{font-family:var(--f-ceja);font-weight:700;font-size:1.5em;letter-spacing:.04em;white-space:nowrap}
+.post__lugar{text-align:right;color:var(--ig-franja-apoyo);font-weight:500}
+/* Tarjeta de presentación: frente violeta, reverso en niebla (proporción 9 x 5 cm) */
+.tarjetas{display:grid;gap:14px}
+.tarjeta{position:relative;aspect-ratio:9/5;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(42,14,54,.45)}
+.tarjeta--frente{background:var(--violeta);display:grid;place-items:center}
+.tarjeta--frente img{width:58%}
+.tarjeta--reverso{background:var(--niebla);border:1px solid var(--linea);padding:7% 8%;display:grid;align-content:center;gap:12px;color:var(--ciruela)}
+.tarjeta__datos{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:clamp(.78rem,3.4vw,.9rem);font-weight:500}
+.tarjeta__datos li{display:flex;align-items:center;gap:.6em}
+.tarjeta__datos svg{width:1em;height:1em;color:var(--turquesa);flex:none}
+.tarjeta__vertical{position:absolute;right:6%;top:50%;translate:0 -50%;font-size:.6rem;color:var(--gris)}
+/* ===== FIN 08 ===== */
+
+/* ===== INICIO Pie ===== */
+.pie{position:relative;margin-top:22px;background:var(--ciruela);color:var(--gris-oscuro-claro);padding:clamp(72px,11vw,128px) 0 30px}
+/* Ondas de toalla arriba: el mismo borde que cierra la portada, ahora hacia arriba */
+.pie::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:17px;pointer-events:none;
+  background:radial-gradient(circle at 50% 100%,var(--ciruela) 16.5px,transparent 17px) 50% 100%/34px 17px repeat-x}
+.pie__fondo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pie__huella-fondo{position:absolute;right:-8%;bottom:-12%;width:clamp(260px,44vw,540px);aspect-ratio:1;color:var(--violeta);opacity:.16;rotate:-14deg}
+.pie__burbuja{opacity:.9}
+.pb1{--t:clamp(70px,12vw,140px);left:-34px;bottom:4%}
+@media (min-width:960px){.pb1{bottom:auto;top:30%}}
+.pb2{--t:clamp(30px,4vw,44px);right:16%;top:12%}
+.pie .wrap{position:relative;z-index:1}
+.pie__cierre{display:grid;gap:24px;align-items:end;padding-bottom:clamp(40px,6vw,64px);margin-bottom:clamp(36px,5vw,56px);border-bottom:1px solid rgba(255,255,255,.14)}
+.pie__cierre .ceja{color:var(--turquesa)}
+.pie__titular{margin:16px 0 18px;font-size:clamp(2.9rem,12vw,6rem);line-height:.9;color:var(--blanco)}
+.pie__titular em{display:block;padding-top:.08em;font-style:normal;color:var(--violeta-claro)}   /* aire para la tilde de la Ñ */
+.pie__sub{margin:0;max-width:30em;font-size:1rem;line-height:1.6}
+.pie__cta{justify-self:start}
+.pie__grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:34px 20px;margin-bottom:clamp(40px,6vw,64px)}
+.pie__marca{grid-column:1/-1}
+.pie__logo{width:min(250px,62vw);margin-bottom:14px}
+.pie__marca p{margin:0;font-size:.92rem}
+.pie__col h3{margin-bottom:8px;font-family:var(--f-ceja);font-weight:700;font-size:.8rem;letter-spacing:.28em;color:var(--turquesa)}
+.pie__col ul{list-style:none;margin:0;padding:0;font-size:.92rem}
+.pie__col li{display:flex;align-items:center;min-height:44px;line-height:1.35}
+.pie__col a{display:inline-flex;align-items:center;min-height:44px;color:var(--blanco);text-decoration:none;
+  background:linear-gradient(var(--turquesa),var(--turquesa)) 0 calc(100% - 9px)/0 1.5px no-repeat;transition:background-size .45s var(--ease)}
+.pie__col a:hover{background-size:100% 1.5px}
+.pie__col--ancho{grid-column:1/-1}
+.pie__legal{font-size:.78rem;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.pie__vertical{display:none}
+@media (min-width:960px){
+  .pie{margin-top:27px}
+  .pie::before{height:22px;background:radial-gradient(circle at 50% 100%,var(--ciruela) 21.5px,transparent 22px) 50% 100%/44px 22px repeat-x}
+  .pie__cierre{grid-template-columns:1fr auto;gap:48px}
+  .pie__cta{margin-bottom:10px}
+  .pie__grid{grid-template-columns:1.6fr 1fr 1.1fr 1.1fr;gap:34px 40px}
+  .pie__marca,.pie__col--ancho{grid-column:auto}
+  .pie__vertical{display:block;position:absolute;right:max(14px,calc((100vw - var(--maxw)) / 2 - 34px));top:50%;translate:0 -50%;font-size:.66rem;color:rgba(255,255,255,.32)}
+}
+/* ===== FIN Pie ===== */
+
+/* ---------- Estados ocultos para animar: solo con JS (con rescate a los 6 s) ---------- */
+.js [data-cupula],.js [data-espuma],.js [data-donna],.js [data-linea],.js [data-in],.js [data-plaquita],.js .escena [data-burbuja],.js [data-tapa-burbuja],.js [data-brillo],.js [data-brillo-titular],.js [data-cupula-brillo]{visibility:hidden;animation:rescateVer 0s 6s forwards}
+@keyframes rescateVer{to{visibility:visible}}
+
+/* ---------- Pantallas medianas y grandes ---------- */
+@media (min-width:640px){
+  .somos{grid-template-columns:1fr 1fr}
+  .simbolos{grid-template-columns:1.45fr 1fr}
+  .simbolos__panel{padding:32px 30px 28px}
+  .simbolos__lista--cuatro{grid-template-columns:repeat(2,1fr)}
+  .versiones{grid-template-columns:repeat(4,1fr)}
+  .familia{grid-template-columns:repeat(3,1fr)}
+  .paleta{grid-template-columns:1fr 1fr}
+  .elementos{grid-template-columns:1fr 1fr}
+  .reglas{grid-template-columns:1fr 1fr}
+  .frases{grid-template-columns:1fr 1fr}
+  .servicios{grid-template-columns:1fr 1fr}
+  .errores{grid-template-columns:repeat(4,1fr)}
+  .galeria{grid-template-columns:repeat(4,1fr)}
+  .galeria figure:nth-child(4){translate:0 -34px}
+  .compactos{grid-template-columns:1.6fr 1fr}
+  .cursos{grid-template-columns:1fr 1fr}
+  .curso{grid-template-columns:1fr 1.1fr}
+  .curso__foto{aspect-ratio:auto;min-height:100%}
+  .tarjetas{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .capitulo__cab{grid-template-columns:52px 1fr;align-items:start}
+  .capitulo__num{flex-direction:column;align-items:center;padding-top:.5em}
+  .capitulo__num .ceja{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  .capitulo__num::after{content:"";width:1.5px;height:56px;margin-top:14px;background:currentColor;opacity:.3}
+  .simbolos__lista--cuatro{grid-template-columns:repeat(4,1fr)}
+  .familias{grid-template-columns:1fr 1fr}
+  .elementos{grid-template-columns:repeat(3,1fr)}
+  .respeto{grid-template-columns:1.3fr 1fr}
+  .paleta{grid-template-columns:repeat(3,1fr)}
+  .apps{grid-template-columns:1fr 1fr;align-items:start}
+  .apps__ancho{grid-column:1/-1}
+  .posts{grid-template-columns:1fr 1fr}
+  .apps__tarjetas .tarjetas{grid-template-columns:1fr}
+  .huellas{grid-template-columns:repeat(6,1fr)}
+}
+
+/* ---------- Menos movimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js [data-cupula],.js [data-espuma],.js [data-donna],.js [data-linea],.js [data-in],.js [data-plaquita],.js .escena [data-burbuja],.js [data-tapa-burbuja],.js [data-brillo],.js [data-brillo-titular],.js [data-cupula-brillo]{visibility:visible}
+}
+
+/* ---------- Impresión (guardar como PDF) ---------- */
+@media print{
+  @page{margin:12mm}
+  .muestra-controles,.nav__links{display:none!important}
+  .capitulo,.portada{break-inside:auto}
+  .servicio,.color,.elemento,.especimen,.frase,.regla,.version,.producto,.curso,.post,.huellas li{break-inside:avoid}
+  .sello__anillo text{animation:none}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .js [data-cupula],.js [data-espuma],.js [data-donna],.js [data-linea],.js [data-in],.js [data-plaquita],.js .escena [data-burbuja],.js [data-tapa-burbuja],.js [data-brillo],.js [data-brillo-titular],.js [data-cupula-brillo]{visibility:visible!important}
+}

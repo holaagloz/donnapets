@@ -1,0 +1,11 @@
+/* Barra "Versión 1 / Versión 2": la comparten los dos libros. No forma parte de la página final. */
+:root{--barra:48px}
+.barra-v{position:sticky;top:0;z-index:100;height:var(--barra);display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  background:#17101C;color:#fff;font:500 .84rem/1 "Instrument Sans","Montserrat",system-ui,sans-serif}
+.barra-v__titulo{opacity:.7;white-space:nowrap}
+.barra-v__grupo{display:flex;gap:2px;padding:2px;border-radius:99px;background:rgba(255,255,255,.12)}
+.barra-v a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:99px;color:#fff;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.barra-v a[aria-current]{background:#fff;color:#17101C}
+.barra-v a:focus-visible{outline:2px solid #00CFC4;outline-offset:2px}
+@media print{.barra-v{display:none}}
